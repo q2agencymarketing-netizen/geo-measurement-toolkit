@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Протокол Q2 Agency для повторяемых GEO-замеров. Пустой CSV, учебный пример и правила сопоставления двух волн.">
+  <title>Шаблон GEO-замеров · Q2 Agency</title>
+  <style>
+    :root { color-scheme: light; background: #f7f8f3; color: #192f26; font: 17px/1.6 system-ui, sans-serif; }
+    body { margin: 0; }
+    main { max-width: 760px; margin: auto; padding: 48px 24px; }
+    header { border-bottom: 1px solid #cdd8cd; padding-bottom: 1.5rem; }
+    h1 { font-size: clamp(2.2rem, 6vw, 3.5rem); line-height: 1.05; letter-spacing: -.035em; margin: .55rem 0 1rem; }
+    h2 { font-size: 1.45rem; line-height: 1.2; margin-top: 1.8rem; }
+    a { color: #19493a; text-underline-offset: .17em; }
+    a:focus-visible { outline: 2px solid #18614b; outline-offset: 3px; }
+    li { margin-bottom: .5rem; }
+    code { font-size: .88em; overflow-wrap: anywhere; }
+    .downloads { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: 1.25rem; }
+    .downloads a { background: #e6efe4; border: 1px solid #b6cbbd; border-radius: .4rem; padding: .45rem .8rem; font-weight: 650; }
+    table { text-align: left; width: 100%; border-collapse: collapse; }
+    th, td { padding: .45rem .4rem; border-bottom: 1px solid #cdd8cd; }
+    td { font-variant-numeric: tabular-nums; }
+    footer { border-top: 1px solid #cdd8cd; margin-top: 1.75rem; padding-top: 1rem; }
+    footer a { display: inline-block; margin-right: 1rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <a href="https://q2-team.com/">Q2 Agency</a>
+      <h1>Шаблон GEO-замеров</h1>
+      <p>Проверьте, как часто ответы ИИ упоминают компанию, рекомендуют её или ссылаются на её сайт. CSV и учебный пример помогут повторить замер на том же наборе вопросов.</p>
+      <nav class="downloads" aria-label="CSV-файлы">
+        <a href="geo-template.csv" download>Скачать пустой CSV</a>
+        <a href="geo-example.csv" download>Скачать вымышленный пример</a>
+      </nav>
+    </header>
+
+    <section aria-labelledby="procedure">
+      <h2 id="procedure">Как провести две волны замеров</h2>
+      <ol>
+        <li>Запишите точную формулировку каждого вопроса, задачу пользователя, рынок и язык. Назначьте постоянный <code>prompt_id</code> и сохраните список вопросов отдельно.</li>
+        <li>Занесите каждый запуск в отдельную строку. Фиксируйте платформу, режим, дату и время по UTC, номер повтора, локацию и настройки сеанса. Для неподтверждённой версии или настройки используйте <code>unknown</code>.</li>
+        <li>Сохраните ответ в журнале замера. Для полученного ответа проставьте <code>1</code> или <code>0</code> по каждому из трёх критериев ниже. Для недоступного ответа запишите <code>unavailable</code> и причину, а три показателя оставьте пустыми.</li>
+        <li>Для сравнения сопоставьте строки по вопросу, рынку, языку, платформе, режиму и номеру повтора. Проверьте согласованность настроек, укажите изменения версии и сравнивайте пары, в которых получены оба ответа.</li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="metrics">
+      <h2 id="metrics">Что считать</h2>
+      <ul>
+        <li><strong>Упоминание</strong> (<code>mentioned</code>) — в ответе явно назвали компанию.</li>
+        <li><strong>Рекомендация</strong> (<code>recommended</code>) — ответ предлагает компанию как подходящий вариант.</li>
+        <li><strong>Ссылка</strong> (<code>linked</code>) — в ответе или списке источников есть кликабельный URL домена компании.</li>
+      </ul>
+      <p>Доля каждого события равна числу ответов с этим событием, делённому на число полученных ответов в той же группе. По каждой платформе укажите даты, число запланированных и полученных наблюдений, причины пропусков. Для сравнения волн покажите размер набора пар и доли, рассчитанные на этом наборе. Переходы и заявки измеряйте отдельно по веб-аналитике и CRM.</p>
+    </section>
+
+    <section aria-labelledby="example">
+      <h2 id="example">Учебный пример</h2>
+      <p>В CSV восемь вымышленных наблюдений на условной платформе. В первой волне получены 3 ответа из 4, во второй — 4 из 4. Для сравнения доступны три пары.</p>
+      <table aria-label="Показатели на сопоставимых парах вымышленного примера">
+        <thead><tr><th scope="col">Критерий</th><th scope="col">Первая волна</th><th scope="col">Вторая волна</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Упоминание</th><td>1 из 3</td><td>2 из 3</td></tr>
+          <tr><th scope="row">Рекомендация</th><td>0 из 3</td><td>1 из 3</td></tr>
+          <tr><th scope="row">Ссылка</th><td>1 из 3</td><td>1 из 3</td></tr>
+        </tbody>
+      </table>
+      <p>Вопросы примера: <code>p01</code> — где найти услугу в моём городе, <code>p02</code> — как сравнить несколько поставщиков, <code>p03</code> — какие условия проверить перед записью.</p>
+    </section>
+
+    <footer>
+      <a href="https://q2-team.com/kejsy/geo-remont-tehniki-kanada/">Публичный кейс Q2 в Калгари</a>
+      <a href="https://t.me/Nadezhda_Q2">Q2 в Telegram</a>
+    </footer>
+  </main>
+</body>
+</html>
