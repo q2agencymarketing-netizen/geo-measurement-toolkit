@@ -1,0 +1,9 @@
+wave,date_utc,market,language,prompt_id,system,mode,system_version,location,session_settings,run,response_status,unavailable_reason,mentioned,recommended,linked
+baseline,2026-01-15T10:00:00Z,CA,en,p01,example,search,unknown,CA,new_session,1,completed,,1,0,1
+baseline,2026-01-15T10:05:00Z,CA,en,p01,example,search,unknown,CA,new_session,2,unavailable,timeout,,,
+baseline,2026-01-15T10:10:00Z,CA,en,p02,example,search,unknown,CA,new_session,1,completed,,0,0,0
+baseline,2026-01-15T10:15:00Z,CA,en,p03,example,search,unknown,CA,new_session,1,completed,,0,0,0
+followup,2026-02-15T10:00:00Z,CA,en,p01,example,search,unknown,CA,new_session,1,completed,,1,1,1
+followup,2026-02-15T10:05:00Z,CA,en,p01,example,search,unknown,CA,new_session,2,completed,,1,1,0
+followup,2026-02-15T10:10:00Z,CA,en,p02,example,search,unknown,CA,new_session,1,completed,,1,0,0
+followup,2026-02-15T10:15:00Z,CA,en,p03,example,search,unknown,CA,new_session,1,completed,,0,0,0
